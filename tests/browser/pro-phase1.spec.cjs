@@ -19,7 +19,7 @@ test('preview navigation and fictional account checkout never contact external p
   await expect(page.getByRole('button',{name:'Simulate checkout'})).toBeDisabled();
   await page.getByRole('link',{name:'Catalogue',exact:true}).click();
   await page.getByRole('link',{name:'Preview product'}).first().click();
-  await expect(page.getByText('Advanced C Memory Workbook · €19')).toBeVisible();
+  await expect(page.getByText('Advanced C Memory Workbook · €9.99')).toBeVisible();
   await page.goto('/pro-preview/account.html?plan=constructor&checkout=returned');
   await page.getByRole('button',{name:'Preview registration / sign-in'}).click();
   await expect(page.getByRole('button',{name:'Simulate checkout'})).toBeDisabled();
