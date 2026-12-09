@@ -1,0 +1,42 @@
+name: Commerce sandbox verification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'workers/commerce-sandbox/**'
+      - 'database/commerce/**'
+      - 'tests/commerce-phase2.test.cjs'
+      - '.github/workflows/commerce-sandbox.yml'
+permissions:
+  contents: read
+jobs:
+  sandbox-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: disposable-ci-only
+          POSTGRES_DB: commerce_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/commerce-phase2.test.cjs tests/pro-phase1.test.cjs
+      - name: Verify migration and cross-account row policies in disposable PostgreSQL
+        env:
+          PGPASSWORD: disposable-ci-only
+        run: |
+          psql -h localhost -U postgres -d commerce_ci -v ON_ERROR_STOP=1 -f database/commerce/test_setup.sql
+          psql -h localhost -U postgres -d commerce_ci -v ON_ERROR_STOP=1 -f database/commerce/001_sandbox.sql
+          psql -h localhost -U postgres -d commerce_ci -v ON_ERROR_STOP=1 -f database/commerce/test_policies.sql
