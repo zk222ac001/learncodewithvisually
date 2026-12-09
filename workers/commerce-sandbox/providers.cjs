@@ -21,6 +21,10 @@ function requireConfig(env) {
   return {stripeSecret:env.STRIPE_SECRET, webhookSecret:env.STRIPE_WEBHOOK_SECRET,
     supabase:env.SUPABASE_URL, serviceKey:env.SUPABASE_SERVICE_KEY, publicKey:env.SUPABASE_PUBLIC_KEY, prices};
 }
+const EXPECTED_PRICES=Object.freeze({
+  'pro-monthly':[999,'month'],'pro-annual':[8999,'year'],
+  'memory-workbook':[999,null],'oop-masterclass':[999,null],'python-projects':[999,null]
+});
 function providers(config, transport = fetch) {
   const request = async (url, opts) => {
     const res = await transport(url,{...opts, redirect:'error', signal:AbortSignal.timeout(10000)});
@@ -46,7 +50,51 @@ function providers(config, transport = fetch) {
     });
     return res.status===204?null:res.json();
   };
+  const authRequest=async (path, body, token)=>{
+    const headers={apikey:config.publicKey,'Content-Type':'application/json'};
+    if(token) headers.Authorization='Bearer '+token;
+    const res=await transport(config.supabase+'/auth/v1/'+path,{
+      method:'POST',headers,body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(10000)
+    });
+    if(!res.ok){
+      if([400,401,403,422,429].includes(res.status)) return null;
+      throw Error('Auth provider unavailable');
+    }
+    return res.status===204?{}:res.json();
+  };
   return {
+    async validatePrices(){
+      for(const [sku,[amount,interval]] of Object.entries(EXPECTED_PRICES)){
+        const id=config.prices[sku];
+        if(!/^price_[A-Za-z0-9]+$/.test(id||'')) throw Error('Invalid sandbox price');
+        const price=await stripe('prices/'+id);
+        if(price.id!==id||price.active!==true||price.currency!=='eur'||price.unit_amount!==amount||
+          price.type!==(interval?'recurring':'one_time')||
+          (interval?(price.recurring?.interval!==interval||price.recurring?.interval_count!==1||price.recurring?.usage_type!=='licensed'):price.recurring!=null))
+          throw Error('Sandbox price mismatch');
+      }
+    },
+    async signup(email,password){
+      // Supabase must be configured for email confirmation. Never return signup tokens.
+      await authRequest('signup',{email,password});
+    },
+    async login(email,password){
+      const data=await authRequest('token?grant_type=password',{email,password});
+      const token=data?.access_token;
+      if(typeof token!=='string'||token.length>8192||!/^[-.\w]+$/.test(token)) return null;
+      return token;
+    },
+    async logout(token){
+      return (await authRequest('logout?scope=local',{},token))!==null;
+    },
+    async portal(customer){
+      if(!/^cus_[A-Za-z0-9]+$/.test(customer||'')) throw Error('Invalid customer');
+      const result=await stripe('billing_portal/sessions',{customer,return_url:'http://127.0.0.1:4174/console'});
+      const url=new URL(result.url);
+      if(result.customer!==customer||url.origin!=='https://billing.stripe.com'||url.username||url.password)
+        throw Error('Invalid portal response');
+      return {url:url.href};
+    },
     async identity(token) {
       if (typeof token !== 'string' || token.length > 8192 || !/^[-.\w]+$/.test(token)) return null;
       const response = await transport(config.supabase+'/auth/v1/user',{
