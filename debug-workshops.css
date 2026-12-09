@@ -1,0 +1,6 @@
+.workshop-table{max-width:100%;overflow-x:auto;margin:1rem 0}
+.workshop-table table{border-collapse:collapse;width:100%;text-align:left}
+.workshop-table caption{text-align:left;font-weight:600;margin-bottom:.5rem}
+.workshop-table th,.workshop-table td{border:1px solid #c9d6e0;padding:.65rem;vertical-align:top}
+.workshop-table th{background:#e8eff7;color:#152b40}
+.workshop-table:focus-visible{outline:3px solid #df7619;outline-offset:3px}

@@ -31,7 +31,7 @@ test('guides provide unique titles, descriptive content and functioning local ro
 test('every sitemap URL resolves to an existing canonical HTML file', () => {
   const sitemap = read('sitemap.xml');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x => x[1]);
-  assert.equal(urls.length, 17);
+  assert.equal(urls.length, 19);
   assert.equal(new Set(urls).size, urls.length);
   for (const value of urls) {
     const url = new URL(value);
@@ -98,3 +98,29 @@ test('homepage SEO uses the exact publicly rendered title and truthful product d
 });
 
 
+
+test('new free workshops are discoverable, original structured lessons and ad-free',()=>{
+  const sitemap=read('sitemap.xml'),home=read('index.html');
+  for(const file of ['c-memory-debugging.html','python-boundary-testing.html']){
+    const html=read(file);
+    assert.ok(home.includes('href="/'+file+'"'));
+    assert.ok(sitemap.includes('<loc>https://learncodevisually.com/'+file+'</loc>'));
+    assert.match(html,/<html lang="en">/);
+    assert.match(html,/<meta name="description" content="[^"]+"/);
+    assert.match(html,/<table>/);assert.match(html,/<details>/);
+    assert.match(html,/data-example="/);
+    assert.match(html,/No sign-in required/);
+    assert.doesNotMatch(html,/<script[^>]+src=|<iframe|name="robots"/i);
+    const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+    assert.equal(schema.mainEntityOfPage,'https://learncodevisually.com/'+file);
+    assert.equal(schema.headline,html.match(/<h1>([^<]+)<\/h1>/)[1]);
+    for(const [,href] of html.matchAll(/href="(\/[^"]+)"/g)){
+      assert.ok(fs.existsSync(path.join(root,href.slice(1))),href);
+    }
+  }
+  for(const file of fs.readdirSync(path.join(root,'pro-preview')).filter(f=>f.endsWith('.html'))){
+    assert.match(read('pro-preview/'+file),/noindex,nofollow/);
+  }
+  assert.doesNotMatch(sitemap,/pro-preview/);
+  assert.doesNotMatch(home,/<script[^>]+src="https:\/\/pagead2\.googlesyndication\.com/i);
+});
