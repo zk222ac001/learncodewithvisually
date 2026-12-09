@@ -82,3 +82,7 @@ intent and charge, no refunds or disputes. Missing providers fail closed.
     npm test
 
 The test suite injects fictional providers; no external calls or actual purchases.
+
+## Phase 5 follow-up
+
+See [PRO_PHASE5_LAUNCH_GATES.md](PRO_PHASE5_LAUNCH_GATES.md) for the local console, price preflight and updated launch gates. Phase 2 limitations above are historical; live integration remains unverified.

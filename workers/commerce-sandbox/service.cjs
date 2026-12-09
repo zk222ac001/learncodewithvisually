@@ -52,7 +52,42 @@ function createService({provider,webhookSecret,clock=Date.now}){
     }
     return false;
   }
+  function credentials(email,password){
+    if(typeof email!=='string'||email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||
+      typeof password!=='string'||password.length<12||password.length>128)
+      throw new HttpError(400,'Enter a valid test email and password (12–128 characters)');
+  }
   return {
+    async signup(email,password){
+      credentials(email,password);await provider.signup(email,password);
+      return {notice:'If registration is accepted, check your test inbox for confirmation.'};
+    },
+    async login(email,password){
+      credentials(email,password);
+      const token=await provider.login(email,password);
+      if(!token||!UUID.test(await provider.identity(token)||'')) throw new HttpError(401,'Sign-in failed or email not confirmed');
+      return {token};
+    },
+    async logout(token){
+      await user(token);
+      if(!await provider.logout(token)) throw new HttpError(503,'Provider sign-out unavailable');
+      return {signedOut:true};
+    },
+    async portal(token){
+      const id=await user(token),rows=await provider.listCheckouts(id);
+      if(!Array.isArray(rows)||rows.length>100) throw new HttpError(503,'Account reconciliation required');
+      const customers=new Set();
+      for(const row of rows){
+        if(row.user_id!==id||!row.verified||!Object.hasOwn(SKU,row.sku)||SKU[row.sku]!=='subscription') continue;
+        const session=await provider.getSession(row.session_id);
+        if(!sessionMatches(session,row)||session.status!=='complete'||session.subscription?.livemode!==false||
+           typeof session.customer!=='string'||!/^cus_[A-Za-z0-9]+$/.test(session.customer)||
+           session.subscription.customer!==session.customer) throw new HttpError(503,'Account reconciliation required');
+        customers.add(session.customer);
+      }
+      if(customers.size!==1) throw new HttpError(403,'A single verified subscription customer is required');
+      return provider.portal([...customers][0]);
+    },
     async checkout(token,sku,requestId){
       const id=await user(token);
       if(typeof sku!=='string'||!Object.hasOwn(SKU,sku)||!UUID.test(requestId||'')) throw new HttpError(400,'Invalid checkout request');
