@@ -3,9 +3,9 @@
 const products = new Map([
   ['pro-monthly', 'Pro monthly · €9.99/month'],
   ['pro-annual', 'Pro annual · €89.99/year'],
-  ['memory-workbook', 'Advanced C Memory Workbook · €19'],
-  ['oop-masterclass', 'C++ OOP Masterclass · €29'],
-  ['python-projects', 'Python Projects with Unit Tests · €29']
+  ['memory-workbook', 'Advanced C Memory Workbook · €9.99'],
+  ['oop-masterclass', 'C++ OOP Masterclass · €9.99'],
+  ['python-projects', 'Python Projects with Unit Tests · €9.99']
 ]);
 const selection = products.get(new URLSearchParams(location.search).get('plan'));
 const byId = id => document.getElementById(id);
