@@ -1,0 +1,438 @@
+[
+  {
+    "path": "CNAME",
+    "sha": "bd657a62151bde18712038c60cd8e221050d84d2"
+  },
+  {
+    "path": "PUBLIC_AI_BETA_STATUS.json",
+    "sha": "0934b076da9b3eaa39a5a1ae69a0fd71d0757f47"
+  },
+  {
+    "path": "about.html",
+    "sha": "a99b5f3411f636e2b2616769571877ee75600b36"
+  },
+  {
+    "path": "ads.txt",
+    "sha": "82c35ef9e4625d57dfacdd35f4f209608cdcf72a"
+  },
+  {
+    "path": "ai-tutor-config.js",
+    "sha": "8a52aef82b63b0977a962eb2ac98ac4ddf55dea2"
+  },
+  {
+    "path": "ai-tutor.js",
+    "sha": "443d478216b84992cd354d92fe59fad0360e5911"
+  },
+  {
+    "path": "arrays-core.js",
+    "sha": "2984960d8e933e28c4529d227e3b4c409bb5e3ab"
+  },
+  {
+    "path": "arrays-data.js",
+    "sha": "5ca45fc533ce4e145a65acd9ce967062234ff84a"
+  },
+  {
+    "path": "arrays-in-c-visualization.html",
+    "sha": "c3e13687cb4164a02a50483bc2b2f557f938ecb6"
+  },
+  {
+    "path": "arrays-lesson.js",
+    "sha": "62c4998c54c16be185969a762bba8941643ac319"
+  },
+  {
+    "path": "assignment-solutions.js",
+    "sha": "40e6bffff0c8ef66941ed0cfd018242d24812228"
+  },
+  {
+    "path": "assignments-data.js",
+    "sha": "71b7de372ba08ea192ea804d3ab672895e9b40d5"
+  },
+  {
+    "path": "c-for-loop-visualization.html",
+    "sha": "d9bd5e8fa2cb747b5ff951bb5694c57ff9b90fc6"
+  },
+  {
+    "path": "c-formatting.html",
+    "sha": "6396c06728d2c34aa1eb3e833aa16a013baba867"
+  },
+  {
+    "path": "code-runner.js",
+    "sha": "96ad2d2e475d1f35b252f6c43c1eb6593e865f9d"
+  },
+  {
+    "path": "contact.html",
+    "sha": "44d9e65bcdb31b9870fb789c4875c8afef8afd21"
+  },
+  {
+    "path": "counting-workshop.js",
+    "sha": "cebd63d2937c95ef23df1210025a6e4b51f1756a"
+  },
+  {
+    "path": "course-data.js",
+    "sha": "1b00e28550f3e7132a18a77209e12e37a910fe43"
+  },
+  {
+    "path": "course-labs-content.js",
+    "sha": "da0d30cfd97b07ddb67730335f828ff068109b81"
+  },
+  {
+    "path": "course-labs-core.js",
+    "sha": "1975286241572942eee6e7a91b1a208e41c82ed3"
+  },
+  {
+    "path": "course-labs-i18n.js",
+    "sha": "3145598a25390a8a42257e285f67252b5f4f99ad"
+  },
+  {
+    "path": "course-labs-links.css",
+    "sha": "35ff9661721217eb7a510e382db9a4bfc203c6a3"
+  },
+  {
+    "path": "course-labs-links.js",
+    "sha": "3e5d24ccaab9a3354e4f5aaf73cfd6e2bf473635"
+  },
+  {
+    "path": "course-labs-ui.js",
+    "sha": "4b9e2dd3f5adfaac24bcff0da9e6102b2c7eed47"
+  },
+  {
+    "path": "course-labs.css",
+    "sha": "1b0d82ee4196a80ac75374e1a17d3bf8849ec212"
+  },
+  {
+    "path": "course.css",
+    "sha": "0e162a136e41191f8e4538e65a6517e2d1e59918"
+  },
+  {
+    "path": "course.js",
+    "sha": "e5e2f1de33e129b272c907e3f43105a35abd4035"
+  },
+  {
+    "path": "data-structures-assignments.js",
+    "sha": "55b14879d193a3e23af27608338e6760afc821fe"
+  },
+  {
+    "path": "datastrukturer.html",
+    "sha": "86c5900e067a5101beb4dc21fcc9786aeb793614"
+  },
+  {
+    "path": "exception-handling-data.js",
+    "sha": "4993a360685f9eabba4f8df7122ce64bb885ab8f"
+  },
+  {
+    "path": "exception-handling-lesson.js",
+    "sha": "3adcc0fa9f35b6bd3c556ad1c9f9e0feb40975bc"
+  },
+  {
+    "path": "file-handling-data.js",
+    "sha": "b150c483d3db8c6a1b6263714108c4e238865b30"
+  },
+  {
+    "path": "file-handling-lesson.js",
+    "sha": "b0bee22bd41dc2e58c0cb0439ecd41c06f3c8c11"
+  },
+  {
+    "path": "for-lesson-data.js",
+    "sha": "9aad47036179d9af81d43d3114e3f2cd3c9599b1"
+  },
+  {
+    "path": "for-lesson.js",
+    "sha": "b20bed158deced8b864e2f970c2122874855952a"
+  },
+  {
+    "path": "formatting.html",
+    "sha": "793810b7ee5f64babc19c5c2140da714ab5041d3"
+  },
+  {
+    "path": "functions-core.js",
+    "sha": "e316f57f43c0788fd6964bff9a45d39b5308b1d8"
+  },
+  {
+    "path": "functions-data.js",
+    "sha": "59cdf33aba1dca1a169b001b03806c319eb13071"
+  },
+  {
+    "path": "functions-in-c-visualization.html",
+    "sha": "a462d67f74e26574518ea0847e2fcd465997341d"
+  },
+  {
+    "path": "functions-lesson.js",
+    "sha": "1edfa50a04dbb90bc08d94b9a0ea32a5108efb6c"
+  },
+  {
+    "path": "general-ai-markdown.js",
+    "sha": "abfa853bf379e64622153df17070dc904b283b67"
+  },
+  {
+    "path": "general-ai-tutor.css",
+    "sha": "ea2cf8074fc365aab06a698cf0b6b1882092f1f7"
+  },
+  {
+    "path": "general-ai-tutor.js",
+    "sha": "1bd8a30ed26d4ae01466ca1d72c6bad68a714ecd"
+  },
+  {
+    "path": "index.html",
+    "sha": "ed950d684abcede31e93281ec34a1397bcb69304"
+  },
+  {
+    "path": "learn-c-programming.html",
+    "sha": "5d377ca0d10b0ba1888da6077bd7df5c13618350"
+  },
+  {
+    "path": "learn-data-structures.html",
+    "sha": "faaf569f32febeff8090dc6ea43b71a820fd56c7"
+  },
+  {
+    "path": "learn-python-programming.html",
+    "sha": "270e3da3df3deabf5fb4203eedd33aad785a1b0c"
+  },
+  {
+    "path": "learning-core.js",
+    "sha": "c9294bbb848cc91b39a45ce1b2b34baf2f076047"
+  },
+  {
+    "path": "learning-paths-core.js",
+    "sha": "ed2c704eb0a69f9d91bfc445dd901c0391c99425"
+  },
+  {
+    "path": "learning-paths.css",
+    "sha": "b4a8255cbb46819ddc7522108d661a235d765e37"
+  },
+  {
+    "path": "learning-paths.html",
+    "sha": "8c86e1dfb3d1fa53e637c404fe79bb5c7c30ebe8"
+  },
+  {
+    "path": "learning-paths.js",
+    "sha": "38f9f2197d3395363532b19c62d39ce587b5b035"
+  },
+  {
+    "path": "learning-ui.js",
+    "sha": "fe8a78e807bd49fdebb2fa2a0c9cce40384e5969"
+  },
+  {
+    "path": "memory-lab-core.js",
+    "sha": "f5474f662340227e8b5d64e72597212fdcc88f26"
+  },
+  {
+    "path": "memory-lab-i18n.js",
+    "sha": "5253830de15ba40b810bc29a4661908bf2513111"
+  },
+  {
+    "path": "module-one-data.js",
+    "sha": "3959535602fe76a21918ed6c439b1e36a6222951"
+  },
+  {
+    "path": "module-one.js",
+    "sha": "4e53d185ed0553e5643af3d7b05302090f9c21a5"
+  },
+  {
+    "path": "oop-data.js",
+    "sha": "88c6c62e14dfb17a132568c61686eabc43571a97"
+  },
+  {
+    "path": "oop-guide-data.js",
+    "sha": "77a99377779ed56379fa599e4fdd3ba0585be954"
+  },
+  {
+    "path": "oop-guide.css",
+    "sha": "ca5299f93fc10a22a370096a01864c8768f93c62"
+  },
+  {
+    "path": "oop-guide.js",
+    "sha": "0c7a916ec754aca3de62333a376772b44697d316"
+  },
+  {
+    "path": "oop-lesson.js",
+    "sha": "ec74c7e4f82a904e2249d487405b13134158595a"
+  },
+  {
+    "path": "oop-workshop.js",
+    "sha": "400162cba49d2765dae714f4b9c341dcce3bb9e3"
+  },
+  {
+    "path": "pointers-3d.css",
+    "sha": "3e5f64c60a48ea95ecd17f39f3bc53bd1a81a277"
+  },
+  {
+    "path": "pointers-3d.html",
+    "sha": "5a51c546a724ea9c4b543d47e5a8551433c02e38"
+  },
+  {
+    "path": "pointers-3d.js",
+    "sha": "7412ea22d676c462bf3269b6c55a8a53e9d591bb"
+  },
+  {
+    "path": "pointers-core.js",
+    "sha": "b11cabee76031e513d63449c1c33edb2276cbb1f"
+  },
+  {
+    "path": "pointers-data.js",
+    "sha": "4bbcb03a10140768a8946b51341d942383367559"
+  },
+  {
+    "path": "pointers-in-c-visualization.html",
+    "sha": "4a4b36f59be3812e2a8d55ccaeaf441911469d2a"
+  },
+  {
+    "path": "pointers-lesson.js",
+    "sha": "5be1afcc3fd33ec8f94cbf4bca5d336b27fc6219"
+  },
+  {
+    "path": "privacy.html",
+    "sha": "4186f8bc589128ddd7413671ec76227b7a7dc88f"
+  },
+  {
+    "path": "robots.txt",
+    "sha": "ea8993b7b712063276237c648b3182d20d67a16b"
+  },
+  {
+    "path": "seo-learning.css",
+    "sha": "192dc391eed1668f44beb5ba0f7cda9d90e8a8ed"
+  },
+  {
+    "path": "sitemap.xml",
+    "sha": "0ea7a82881d965f85c07f44f77cdcdf83a9e6f8a"
+  },
+  {
+    "path": "switch-core.js",
+    "sha": "fb627ac7ac86f8332d6581527750f541b517d785"
+  },
+  {
+    "path": "switch-data.js",
+    "sha": "260129e75b76fe128c788a1fa85bfb4a8764d42f"
+  },
+  {
+    "path": "switch-lesson.js",
+    "sha": "bf022ff39f1f1549f565c4227c286bec8a402c10"
+  },
+  {
+    "path": "terms.html",
+    "sha": "910e92ac70f1c83082cb9eea98a0cd00e4f7c4c9"
+  },
+  {
+    "path": "unit-testing-data.js",
+    "sha": "c938756a35febb4d3ff752cd43469e8d5b4211ee"
+  },
+  {
+    "path": "unit-testing-lesson.js",
+    "sha": "daba45382e49e9d425686a8a8959baa774c91cd0"
+  },
+  {
+    "path": "ux-refresh.css",
+    "sha": "8c685e50b04299d2162d287825bb3b3107a8d074"
+  },
+  {
+    "path": "ux-refresh.js",
+    "sha": "66894ad5d1202154996c58a8b721dbb919403a1c"
+  },
+  {
+    "path": "visual-labs.html",
+    "sha": "daacef465544a505d039e5be3ba45d87389a572c"
+  },
+  {
+    "path": "visual-lessons.js",
+    "sha": "89f5ed7745150d1d4657ee84e5d58dad037b6815"
+  },
+  {
+    "path": "workers/ai-tutor/ADMIN_DASHBOARD.md",
+    "sha": "34aa49c8e1c6d098f7f5bf7fc270d282cced4014"
+  },
+  {
+    "path": "workers/ai-tutor/CODEVIZAI_LIVE_LANGUAGE_QA.md",
+    "sha": "0b9d17dbdc6e96bc032c71484355405b0b191174"
+  },
+  {
+    "path": "workers/ai-tutor/DEPLOY-PRIVATE.md",
+    "sha": "738b7b332ab4f902c137d9ed8b3cc35b229c5a60"
+  },
+  {
+    "path": "workers/ai-tutor/INDIVIDUAL_OPERATOR_RELEASE_CHECKLIST.md",
+    "sha": "cab3da1cbcc2d9572be052986f0f44624d2f9ac6"
+  },
+  {
+    "path": "workers/ai-tutor/LOCAL-BUDGET-CHECK.md",
+    "sha": "53b12b6492d759747238514ed9066f723e512f21"
+  },
+  {
+    "path": "workers/ai-tutor/PRIVATE_MODEL_QA_RUNBOOK.md",
+    "sha": "e80d2d1facf034ec33555aff6e7e5d0a487862c1"
+  },
+  {
+    "path": "workers/ai-tutor/PUBLIC_BETA_ACTIVATION_RUNBOOK.md",
+    "sha": "03980a753ebbc0285147065ee5a89648f4c18c41"
+  },
+  {
+    "path": "workers/ai-tutor/PUBLIC_BETA_READINESS.md",
+    "sha": "9aaf224f54979bb4f2b5f9bbdb6db135866bb6ae"
+  },
+  {
+    "path": "workers/ai-tutor/PUBLIC_BETA_ROLLOUT.md",
+    "sha": "345aaa6d3b4176da18d28335bb4d18770e089c52"
+  },
+  {
+    "path": "workers/ai-tutor/README.md",
+    "sha": "cd3fc5a137af8f14cd1f166afc403bc9960f0fdc"
+  },
+  {
+    "path": "workers/ai-tutor/SMOKE-TEST.md",
+    "sha": "9d42de0a0a5e5f06c784d1c4ed758aba1074a19b"
+  },
+  {
+    "path": "workers/ai-tutor/smoke-test.mjs",
+    "sha": "c5b629a832c93c53a3ac4d5e2cc8fe92cf17dfbb"
+  },
+  {
+    "path": "workers/ai-tutor/src/answer-quality.mjs",
+    "sha": "ae225948276b2c247473d210d8b73eab4b9080a2"
+  },
+  {
+    "path": "workers/ai-tutor/src/budget-smoke.mjs",
+    "sha": "64045143d40b7d299a019c8f62ef9398ff27acad"
+  },
+  {
+    "path": "workers/ai-tutor/src/general.mjs",
+    "sha": "6e6d329f42d69cbe6c12b3980552084a12faf126"
+  },
+  {
+    "path": "workers/ai-tutor/src/index.mjs",
+    "sha": "290070582a0635c17e8b633443f2fdbffed6b4ae"
+  },
+  {
+    "path": "workers/ai-tutor/src/worker.mjs",
+    "sha": "89bcb3c555e261bee494ffcfd12a549c3692d515"
+  },
+  {
+    "path": "workers/ai-tutor/test/answer-quality.test.mjs",
+    "sha": "b266f1700e5c870ae9703b6662ccfb76d87cc50c"
+  },
+  {
+    "path": "workers/ai-tutor/test/general.test.mjs",
+    "sha": "80428e52fa3a7a57e14c6ab77d343305ecdc1e74"
+  },
+  {
+    "path": "workers/ai-tutor/test/run-budget-smoke.mjs",
+    "sha": "558c80ced0362ba2f9be9cf6cf8382e2a642d0e0"
+  },
+  {
+    "path": "workers/ai-tutor/test/smoke.test.mjs",
+    "sha": "ac86081395ac976835b0d2e9017573c6282d00ab"
+  },
+  {
+    "path": "workers/ai-tutor/test/tutor.test.mjs",
+    "sha": "5a92dcee233d24f93e2884c779e31c1b97a9cf4f"
+  },
+  {
+    "path": "workers/ai-tutor/wrangler.budget-smoke.jsonc",
+    "sha": "33b4550f8d6c19a6fa70d7e04077e16ea7b9dac5"
+  },
+  {
+    "path": "workers/ai-tutor/wrangler.jsonc",
+    "sha": "c08b7655a3c8f8a402e564d97219e0ac454cc67d"
+  },
+  {
+    "path": "workers/ai-tutor/wrangler.smoke.jsonc",
+    "sha": "c601aa64f6947ab22e485a0480871ee6ef1bd97a"
+  }
+]
