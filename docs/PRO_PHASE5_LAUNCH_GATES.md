@@ -37,7 +37,7 @@ other origins. It does not collect real learner data or actual card details.
    names memory-workbook.zip, oop-masterclass.zip and python-projects.zip.
    Confirm anonymous and other authenticated users cannot access objects.
 3. Create five active EUR Stripe sandbox prices: 9.99/month, 89.99/year,
-   19/29/29 one-time. Configure the sandbox customer portal and cancellation
+   9.99/9.99/9.99 one-time. Configure the sandbox customer portal and cancellation
    behavior. Verify taxes, product identity and actual API version/configuration.
    These amounts are proposed prices, not approval of live pricing.
 4. Set the example environment variables only in your local process.
