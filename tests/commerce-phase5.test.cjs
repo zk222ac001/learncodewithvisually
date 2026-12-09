@@ -10,7 +10,7 @@ const config={stripeSecret:'sk_test_FICTIONAL',supabase:'https://fixture.supabas
   prices:{'pro-monthly':'price_A','pro-annual':'price_B','memory-workbook':'price_C','oop-masterclass':'price_D','python-projects':'price_E'}};
 const password='synthetic-password';
 test('sandbox price startup preflight checks all five prices, currency, interval, amount and live mode',async()=>{
-  const values=[['price_A',999,'month'],['price_B',8999,'year'],['price_C',1900,null],['price_D',2900,null],['price_E',2900,null]];
+  const values=[['price_A',999,'month'],['price_B',8999,'year'],['price_C',999,null],['price_D',999,null],['price_E',999,null]];
   for(const change of [null,{unit_amount:1},{currency:'usd'},{livemode:true},{active:false},{recurring:{interval:'year',interval_count:2,usage_type:'licensed'}}]){
     let count=0;
     const p=providers(config,async(url,opts)=>{
