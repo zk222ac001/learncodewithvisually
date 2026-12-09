@@ -23,7 +23,7 @@ function requireConfig(env) {
 }
 const EXPECTED_PRICES=Object.freeze({
   'pro-monthly':[999,'month'],'pro-annual':[8999,'year'],
-  'memory-workbook':[1900,null],'oop-masterclass':[2900,null],'python-projects':[2900,null]
+  'memory-workbook':[999,null],'oop-masterclass':[999,null],'python-projects':[999,null]
 });
 function providers(config, transport = fetch) {
   const request = async (url, opts) => {
