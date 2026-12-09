@@ -7,10 +7,13 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file));
 const baseline = require('./fixtures/free-content-baseline.json');
 const { createSandboxCheckout, catalog } = require('../workers/commerce-preview/checkout.cjs');
-test('every existing free HTML, CSS, JS, AI worker and discovery asset is byte-identical to audited main', () => {
+test('all original free content bytes are preserved, excluding explicit SEO additions', () => {
   assert.ok(baseline.length > 50);
   for (const {path: file, sha} of baseline) {
-    const bytes = read(file);
+    let bytes = read(file);
+    // Phase 4 permits only these specific discovery additions; all original bytes remain protected.
+    if (file === 'index.html') bytes = Buffer.from(bytes.toString().replace("<section class=\"seo-paths\" aria-labelledby=\"debug-workshops-heading\"><h2 id=\"debug-workshops-heading\">Free debugging and testing workshops</h2><p>Trace a C heap allocation or test Python boundary conditions with worked examples and practice questions.</p><p><a href=\"/c-memory-debugging.html\">C memory debugging workshop</a> \u00b7 <a href=\"/python-boundary-testing.html\">Python boundary testing workshop</a></p></section>\n", ''));
+    if (file === 'sitemap.xml') bytes = Buffer.from(bytes.toString().replace('  <url><loc>https://learncodevisually.com/c-memory-debugging.html</loc></url>\n  <url><loc>https://learncodevisually.com/python-boundary-testing.html</loc></url>\n', ''));
     const digest = crypto.createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
     assert.equal(digest, sha, file);
   }
