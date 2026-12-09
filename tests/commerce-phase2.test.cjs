@@ -57,7 +57,7 @@ test('Stripe Checkout uses fixed price and verified identity; records before ret
   let register=0;const config={stripeSecret:'sk_test_FICTIONAL',supabase:'https://fixture.supabase.co',
     serviceKey:'service-fixture',prices:{'memory-workbook':'price_TEST'}};
   const p=providers(config,async(url,opts)=>{
-    if(url.includes('stripe.com')){
+    if(url==='https://api.stripe.com/v1/checkout/sessions'){
       const body=new URLSearchParams(opts.body);
       assert.equal(body.get('client_reference_id'),A);assert.equal(body.get('line_items[0][price]'),'price_TEST');
       assert.equal(opts.headers['Idempotency-Key'],'commerce-'+A+'-'+B);
@@ -69,6 +69,27 @@ test('Stripe Checkout uses fixed price and verified identity; records before ret
   assert.equal((await p.checkout(A,'memory-workbook',B)).id,'cs_test_fixture');assert.equal(register,1);
   const live=providers(config,async()=>Response.json({livemode:true}));
   await assert.rejects(live.checkout(A,'memory-workbook',B),/Non-sandbox/);
+});
+test('checkout rejects deceptive or insecure Stripe redirect URLs before registering',async()=>{
+  const config={stripeSecret:'sk_test_FICTIONAL',supabase:'https://fixture.supabase.co',
+    serviceKey:'service-fixture',prices:{'memory-workbook':'price_TEST'}};
+  for(const url of [
+    'https://checkout.stripe.com.evil.example/c/pay/test',
+    'https://evil.example/checkout.stripe.com',
+    'https://checkout.stripe.com@evil.example/c/pay/test',
+    'https://evil.example@checkout.stripe.com/c/pay/test',
+    'http://checkout.stripe.com/c/pay/test',
+    'https://checkout.stripe.com:8443/c/pay/test'
+  ]){
+    let calls=0;
+    const p=providers(config,async(endpoint)=>{
+      assert.equal(endpoint,'https://api.stripe.com/v1/checkout/sessions');
+      calls++;
+      return Response.json({id:'cs_test_fixture',livemode:false,url});
+    });
+    await assert.rejects(p.checkout(A,'memory-workbook',B),/Invalid checkout URL/);
+    assert.equal(calls,1);
+  }
 });
 test('signed raw body rejects tampering, stale time, duplicate timestamp and live events',()=>{
   const f=fixture(),[raw,sig]=signed(f.event);
