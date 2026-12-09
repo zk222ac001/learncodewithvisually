@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debug C Memory Leaks and Dangling Pointers Visually | LearnCodeVisually</title><meta name="description" content="Trace heap ownership, spot dangling aliases and repair a memory leak in C with a worked example, state table and practice exercises."><link rel="canonical" href="https://learncodevisually.com/c-memory-debugging.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Debug C Memory Leaks and Dangling Pointers Visually"><meta property="og:description" content="Trace heap ownership, spot dangling aliases and repair a memory leak in C with a worked example, state table and practice exercises."><meta property="og:url" content="https://learncodevisually.com/c-memory-debugging.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Debug C Memory Leaks and Dangling Pointers Visually", "description": "Trace heap ownership, spot dangling aliases and repair a memory leak in C with a worked example, state table and practice exercises.", "mainEntityOfPage": "https://learncodevisually.com/c-memory-debugging.html", "publisher": {"@type": "Organization", "name": "LearnCodeVisually"}, "inLanguage": "en"}</script><link rel="stylesheet" href="/seo-learning.css"><link rel="stylesheet" href="/debug-workshops.css"></head>
+<body class="learning-page"><header><a class="wordmark" href="/">LearnCodeVisually</a><nav aria-label="Learning guides"><a href="/">Interactive course</a><a href="/learn-c-programming.html">C</a><a href="/learn-python-programming.html">Python</a><a href="/visual-labs.html">Visual labs</a></nav></header>
+<main><section class="guide-hero"><h1>Debug C Memory Leaks and Dangling Pointers Visually</h1><p class="lead">Follow a small heap allocation through its entire lifetime, then diagnose a leak without running undefined behavior.</p><p>Free workshop · English · No sign-in required.</p></section>
+<section class="panel"><h2>Start with the ownership contract</h2><p>An owning pointer is responsible for eventually releasing its allocation. A borrowed pointer can inspect it only while the allocation is alive. Copying an address does not create another heap object. Draw one box for each pointer variable and one for the allocation.</p><p>Consider a function that allocates space for three integers, calculates a total and returns it. The caller does not need the allocated storage. The function itself owns that storage, so every successful allocation must have a matching release.</p>
+<h3>Worked C11 program</h3><pre><code data-example="c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    int *values = malloc(3 * sizeof *values);
+    if (!values) {
+        fputs("Allocation failed\n", stderr);
+        return 1;
+    }
+    values[0] = 4;
+    values[1] = 7;
+    values[2] = 9;
+    int *alias = &amp;values[1];
+    printf("Middle: %d\n", *alias);
+    int total = values[0] + values[1] + values[2];
+    free(values);
+    values = NULL;
+    alias = NULL;
+    printf("Total: %d\n", total);
+    return 0;
+}</code></pre><p>Expected output: <code>Middle: 7</code>, then <code>Total: 20</code>. Compile locally with <code>cc -std=c11 -Wall -Wextra -Werror main.c -o main</code>. The program copies the total before freeing the allocation.</p></section>
+<section class="panel"><h2>Visual trace: a single allocation</h2><div class="workshop-table" role="region" aria-label="Worked trace table" tabindex="0"><table><caption>Symbolic addresses, not physical memory locations</caption><thead><tr><th scope="col">Step</th><th scope="col">values</th><th scope="col">alias</th><th scope="col">Heap H1</th></tr></thead><tbody><tr><td>malloc succeeds</td><td>H1</td><td>Not declared</td><td>Uninitialized</td></tr><tr><td>Initialize</td><td>H1</td><td>H1 + 1 int</td><td>4, 7, 9</td></tr><tr><td>free</td><td>Invalid</td><td>Invalid</td><td>Released</td></tr><tr><td>Set both to NULL</td><td>NULL</td><td>NULL</td><td>Released</td></tr></tbody></table></div><p>After free, neither old pointer may be used to access the object. Assigning NULL to one variable does not change any aliases. A second free through either stale pointer is invalid. The integer total is independent and remains valid.</p></section>
+<section class="panel"><h2>Debugging checklist and exercises</h2><ol><li>If you remove the free call, which allocation is leaked and why?</li><li>If a function returns alias after freeing values, can the caller safely access it?</li><li>How could you avoid allocation entirely for a fixed-size local array?</li></ol><details><summary>Check your reasoning</summary><p>H1 leaks because its ownership ends without release. Returning an address into released storage does not extend its lifetime. A local <code>int values[3]</code> needs no malloc/free, but an address into that array must not outlive the function.</p></details><p>Use compiler warnings and, where available, AddressSanitizer or leak-checking tools on your own test programs. A successful execution alone does not establish memory safety. Never deliberately execute invalid accesses in the example above.</p><p><a href="/pointers-3d.html">Explore the free 3D memory lab</a> · <a href="/pointers-in-c-visualization.html">Review the pointer fundamentals</a></p></section>
+</main><footer><a href="/about.html">About LearnCodeVisually</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></footer></body></html>
